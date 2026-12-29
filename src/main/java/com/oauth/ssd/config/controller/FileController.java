@@ -2,7 +2,14 @@ package com.oauth.ssd.config.controller;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.security.Principal;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.hibernate.validator.internal.util.logging.Log_.logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,4 +56,92 @@ public class FileController {
 		private void saveFile(){
 			System.out.println("Saving file...");
 		}
+
+		    private static final BigDecimal DEFAULT_RATE = new BigDecimal("0.025");
+
+    public BigDecimal calculateFee(BigDecimal amount, String channel) {
+        Objects.requireNonNull(amount, "amount must not be null");
+        BigDecimal rate = resolveChannelRate(channel);
+        return amount.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public List<BigDecimal> calculateBatchFees(List<BigDecimal> amounts, String channel) {
+        if (amounts == null || amounts.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return amounts.stream()
+                .map(amount -> calculateFee(amount, channel))
+                .collect(Collectors.toList());
+    }
+
+    public Optional<BigDecimal> findHighestFee(List<BigDecimal> amounts, String channel) {
+        if (amounts == null) {
+            return Optional.empty();
+        }
+        return amounts.stream()
+                .map(amount -> calculateFee(amount, channel))
+                .max(BigDecimal::compareTo);
+    }
+
+    protected BigDecimal resolveChannelRate(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	    protected BigDecimal resolveChannelRate2(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	    protected BigDecimal resolveChannelRate3(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	    protected BigDecimal resolveChannelRate4(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	    protected BigDecimal resolveChannelRate5(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	    protected BigDecimal resolveChannelRate6(String channel) {
+        if ("CARD".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.029");
+        }
+        if ("QR".equalsIgnoreCase(channel)) {
+            return new BigDecimal("0.012");
+        }
+        return DEFAULT_RATE;
+    }
+
+	
 }
