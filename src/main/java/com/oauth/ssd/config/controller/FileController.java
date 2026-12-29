@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.Principal;
 
+import org.hibernate.validator.internal.util.logging.Log_.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -44,4 +45,8 @@ public class FileController {
 		        fos.close();
 		        return convFile;
 		    }
+
+		private void saveFile(){
+			System.out.println("Saving file...");
+		}
 }
