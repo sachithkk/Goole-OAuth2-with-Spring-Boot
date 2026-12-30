@@ -57,7 +57,7 @@ public class FileController {
 			System.out.println("Saving file...");
 		}
 
-		    private static final BigDecimal DEFAULT_RATE = new BigDecimal("0.025");
+        	    private static final BigDecimal DEFAULT_RATE = new BigDecimal("0.025");
 
     public BigDecimal calculateFee(BigDecimal amount, String channel) {
         Objects.requireNonNull(amount, "amount must not be null");
@@ -93,7 +93,7 @@ public class FileController {
         return DEFAULT_RATE;
     }
 
-	    protected BigDecimal resolveChannelRate2(String channel) {
+    	    protected BigDecimal resolveChannelRate2(String channel) {
         if ("CARD".equalsIgnoreCase(channel)) {
             return new BigDecimal("0.029");
         }
@@ -142,6 +142,4 @@ public class FileController {
         }
         return DEFAULT_RATE;
     }
-
-	
 }
